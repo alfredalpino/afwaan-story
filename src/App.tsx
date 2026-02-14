@@ -44,8 +44,11 @@ const App: React.FC = () => {
     setStep((prev) => Math.min(prev + 1, QUESTIONS.length - 1));
     if (step >= 1) {
       setMoveNo(true);
-      const newX = Math.random() * 180 - 90;
-      const newY = Math.random() * 120 - 60;
+      const isNarrow = typeof window !== 'undefined' && window.innerWidth < 640;
+      const rangeX = isNarrow ? 70 : 180;
+      const rangeY = isNarrow ? 50 : 120;
+      const newX = Math.random() * rangeX * 2 - rangeX;
+      const newY = Math.random() * rangeY * 2 - rangeY;
       setNoButtonPos({ x: newX, y: newY });
     }
   };
@@ -92,7 +95,7 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-full min-h-screen bg-[#0a0a0b] overflow-hidden flex items-center justify-center font-sans">
+    <div className="relative w-full min-h-[100dvh] bg-[#0a0a0b] overflow-hidden flex items-center justify-center font-sans">
       <Canvas
         shadows
         dpr={[1, 2]}
@@ -137,8 +140,8 @@ const App: React.FC = () => {
         />
       </Canvas>
 
-      <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-start pt-12 md:pt-16">
-        <div className="w-full max-w-4xl mx-auto flex flex-col items-center overflow-y-auto overflow-x-hidden flex-1 px-4 py-6 [&>*]:pointer-events-auto">
+      <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-start pt-6 sm:pt-8 md:pt-16">
+        <div className="w-full max-w-4xl mx-auto flex flex-col items-center overflow-y-auto overflow-x-hidden flex-1 px-3 py-4 sm:px-4 sm:py-6 [&>*]:pointer-events-auto">
           <AnimatePresence mode="wait">
             {isOpen && !isYes && (
               <motion.div
@@ -147,23 +150,23 @@ const App: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="flex flex-col items-center gap-8 mt-24 md:mt-32"
+                className="flex flex-col items-center gap-5 sm:gap-6 md:gap-8 mt-16 sm:mt-20 md:mt-32"
               >
-                <h1
+                <motion.h1
                   key={step}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="font-display text-4xl md:text-6xl font-semibold text-white text-center drop-shadow-[0_2px_20px_rgba(0,0,0,0.4)] max-w-2xl"
+                  className="font-display text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-semibold text-white text-center drop-shadow-[0_2px_20px_rgba(0,0,0,0.4)] max-w-[min(90vw,28rem)] px-1"
                 >
                   {QUESTIONS[step]} {EMOJIS[step]}
-                </h1>
+                </motion.h1>
 
-                <div className="flex flex-wrap gap-4 items-center justify-center">
+                <div className="flex flex-wrap gap-3 sm:gap-4 items-center justify-center">
                   <motion.button
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={handleYesClick}
-                    className="px-10 py-4 bg-romantic-red text-white rounded-full text-xl md:text-2xl font-semibold shadow-[0_0_30px_rgba(255,77,109,0.4)] hover:shadow-[0_0_40px_rgba(255,77,109,0.5)] transition-shadow cursor-pointer border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-romantic-red focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+                    className="min-h-[44px] min-w-[44px] px-6 py-3.5 sm:px-10 sm:py-4 bg-romantic-red text-white rounded-full text-lg sm:text-xl md:text-2xl font-semibold shadow-[0_0_30px_rgba(255,77,109,0.4)] active:scale-[0.98] transition-transform cursor-pointer border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-romantic-red focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] touch-manipulation"
                   >
                     Yes! ❤️
                   </motion.button>
@@ -172,7 +175,7 @@ const App: React.FC = () => {
                     animate={moveNo ? { x: noButtonPos.x, y: noButtonPos.y } : {}}
                     transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                     onClick={handleNoClick}
-                    className="px-8 py-3.5 bg-white/5 text-white/90 border border-white/15 rounded-full text-lg backdrop-blur-md cursor-pointer hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b]"
+                    className="min-h-[44px] min-w-[44px] px-6 py-3.5 sm:px-8 bg-white/5 text-white/90 border border-white/15 rounded-full text-base sm:text-lg backdrop-blur-md cursor-pointer active:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0b] touch-manipulation"
                   >
                     No
                   </motion.button>
@@ -182,7 +185,7 @@ const App: React.FC = () => {
                   key={`nudge-${step}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="text-white/50 text-sm md:text-base text-center max-w-xs"
+                  className="text-white/50 text-xs sm:text-sm md:text-base text-center max-w-[85vw] sm:max-w-xs px-2"
                 >
                   {SWEET_NUDGES[step]}
                 </motion.p>
@@ -195,13 +198,13 @@ const App: React.FC = () => {
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="flex flex-col items-center gap-6 md:gap-8 w-full"
+                className="flex flex-col items-center gap-4 sm:gap-5 md:gap-8 w-full"
               >
                 <motion.h1
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.1, type: 'spring', damping: 20 }}
-                  className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-romantic-red text-center drop-shadow-[0_0_40px_rgba(255,77,109,0.3)]"
+                  className="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-romantic-red text-center drop-shadow-[0_0_40px_rgba(255,77,109,0.3)] leading-tight px-2"
                 >
                   I love you too
                 </motion.h1>
@@ -210,7 +213,7 @@ const App: React.FC = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.35 }}
-                  className="w-full max-w-md"
+                  className="w-full max-w-md px-2"
                 >
                   <RotatingSweetLine />
                 </motion.div>
@@ -219,7 +222,7 @@ const App: React.FC = () => {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 }}
-                  className="text-5xl"
+                  className="text-4xl sm:text-5xl"
                 >
                   💖
                 </motion.div>
@@ -228,7 +231,7 @@ const App: React.FC = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.85 }}
-                  className="font-display text-2xl md:text-3xl font-semibold text-white/90 mt-4"
+                  className="font-display text-xl sm:text-2xl md:text-3xl font-semibold text-white/90 mt-2 sm:mt-4"
                 >
                   Our moments
                 </motion.h2>
@@ -236,7 +239,7 @@ const App: React.FC = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.95 }}
-                  className="text-white/50 text-sm -mt-2 mb-2"
+                  className="text-white/50 text-xs sm:text-sm -mt-1 sm:-mt-2 mb-1 sm:mb-2"
                 >
                   Tap each photo for a little message
                 </motion.p>
@@ -245,7 +248,7 @@ const App: React.FC = () => {
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 1.1 }}
-                  className="w-full flex justify-center mt-2 mb-8"
+                  className="w-full flex justify-center mt-1 sm:mt-2 mb-6 sm:mb-8"
                 >
                   <MemoryGallery />
                 </motion.div>
@@ -254,7 +257,7 @@ const App: React.FC = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1.4 }}
-                  className="text-white/40 text-sm font-light"
+                  className="text-white/40 text-xs sm:text-sm font-light pb-6 sm:pb-8"
                 >
                   Made with love for you 💌
                 </motion.p>
@@ -269,9 +272,9 @@ const App: React.FC = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
-          className="absolute bottom-12 left-0 right-0 text-center pointer-events-none"
+          className="absolute bottom-8 sm:bottom-10 md:bottom-12 left-0 right-0 text-center pointer-events-none px-4"
         >
-          <p className="text-white/50 text-sm md:text-base font-medium">
+          <p className="text-white/50 text-sm sm:text-base font-medium">
             <span className="inline-block animate-bounce">Open the letter</span>
             <span className="ml-1.5">💌</span>
           </p>

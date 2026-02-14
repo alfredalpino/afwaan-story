@@ -27,7 +27,7 @@ export const RotatingSweetLine: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-[2rem] flex items-center justify-center">
+    <div className="min-h-[1.75rem] sm:min-h-[2rem] flex items-center justify-center px-2">
       <AnimatePresence mode="wait">
         <motion.p
           key={index}
@@ -35,7 +35,7 @@ export const RotatingSweetLine: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.4 }}
-          className="text-white/85 text-lg md:text-xl max-w-md font-light"
+          className="text-white/85 text-sm sm:text-base md:text-lg lg:text-xl max-w-[min(95vw,28rem)] font-light text-center"
         >
           {LINES[index]}
         </motion.p>
